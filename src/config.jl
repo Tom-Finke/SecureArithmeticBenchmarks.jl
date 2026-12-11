@@ -26,8 +26,7 @@
 # See the `FHEParams` docstring in `benchmark_matmul.jl` for the full size formula.
 const DEFAULT_FHE_PARAMS = [
     FHEParams(5, 2 << 10),
-    FHEParams(8, 2 << 10),
-    FHEParams(8, OpenFHE.HEStd_128_classic),
+    FHEParams(5, OpenFHE.HEStd_128_classic),
 ]
 
 # ---------------------------------------------------------------------------
@@ -38,9 +37,9 @@ const DEFAULT_FHE_PARAMS = [
 # operand must be square (`n == m`) and `l` must divide `m`. Rotation key count grows as
 # `3d - 2` shifts, so larger `d` costs proportionally more memory and key generation time.
 const DEFAULT_MATRIX_SIZES = MatrixSize[
-    16, (16, 16, 1),
-    32, (32,32,1),
-    64, (64,64,1),
-    65, (65,65,1),
-    784, (784, 784,1),
+    (784, 784,1),
+    784,
+    (300, 784,1),
+    (300, 784,64),
+    (300, 784,128),
 ]
